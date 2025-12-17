@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Обработка изображений</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Обработка изображений</h1>
+        </header>
+
+        <div class="upload-section">
+            <input type="file" id="imageUpload" accept="image/*">
+            <div class="upload-buttons">
+                <button onclick="changeScaleMode()">Изменить режим масштабирования гистограммы</button>
+                <button onclick="resetAll()">Сбросить параметры</button>
+                <button onclick="saveImage()">Сохранить результат</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-column">
+                <div class="images-section">
+                    <div class="image-container">
+                        <h3>Исходное изображение</h3>
+                        <canvas id="originalCanvas"></canvas>
+                    </div>
+                    <div class="image-container">
+                        <h3>Обработанное изображение</h3>
+                        <canvas id="processedCanvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="histograms-section">
+                    <div class="histogram-container">
+                        <h3>Гистограмма исходного</h3>
+                        <canvas id="histogramOrig"></canvas>
+                    </div>
+                    <div class="histogram-container">
+                        <h3>Гистограмма обработанного</h3>
+                        <canvas id="histogramProc"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="controls-panel">
+                    <h2>Управление преобразованиями</h2>
+                    
+                    <div class="control-group">
+                        <h3>Яркость/Контраст</h3>
+                        <div class="slider-control">
+                            <label for="brightness">Яркость: <span id="brightVal">0</span></label>
+                            <input type="range" id="brightness" min="-100" max="100" value="0" class="slider">
+                            <div class="range-labels">
+                                <span>-100</span>
+                                <span>0</span>
+                                <span>+100</span>
+                            </div>
+                        </div>
+                        
+                        <div class="slider-control">
+                            <label for="contrast">Контраст: <span id="contrastVal">0</span></label>
+                            <input type="range" id="contrast" min="-100" max="100" value="0" class="slider">
+                            <div class="range-labels">
+                                <span>-100</span>
+                                <span>0</span>
+                                <span>+100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Цветность</h3>
+                        <div class="slider-control">
+                            <label for="saturation">Насыщенность: <span id="satVal">0</span></label>
+                            <input type="range" id="saturation" min="-100" max="100" value="0" class="slider">
+                            <div class="range-labels">
+                                <span>-100</span>
+                                <span>0</span>
+                                <span>+100</span>
+                            </div>
+                        </div>
+                        
+                        <div class="slider-control">
+                            <label for="hue">Оттенок: <span id="hueVal">0</span></label>
+                            <input type="range" id="hue" min="-180" max="180" value="0" class="slider">
+                            <div class="range-labels">
+                                <span>-180</span>
+                                <span>0</span>
+                                <span>+180</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Преобразования изображения</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="grayscale">
+                                <span class="checkmark"></span>
+                                Оттенки серого
+                            </label>
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="negative">
+                                <span class="checkmark"></span>
+                                Негатив
+                            </label>
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="binarization">
+                                <span class="checkmark"></span>
+                                Бинаризация (чёрно-белое)
+                            </label>
+                        </div>
+
+                        <div id="thresholdControl" class="slider-control" style="display: none;">
+                            <label for="threshold">Порог: <span id="thresholdVal">127</span></label>
+                            <input type="range" id="threshold" min="0" max="255" value="127" class="slider">
+                            <div class="range-labels">
+                                <span>0</span>
+                                <span>127</span>
+                                <span>255</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
